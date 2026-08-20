@@ -1,0 +1,31 @@
+{
+  "name": "873studio",
+  "version": "1.0.0",
+  "description": "Plataforma SaaS multi-tenant para belleza y bienestar",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "packageManager": "pnpm@8.15.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "dev:infra": "docker compose up -d db redis",
+    "dev:stop": "docker compose stop db redis",
+    "dev:seed": "pnpm --filter @873studio/api run seed",
+    "dev:api": "pnpm --filter @873studio/api run start:dev",
+    "dev:web": "pnpm --filter @873studio/web run dev",
+    "dev:dashboard": "pnpm --filter @873studio/dashboard run dev"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
